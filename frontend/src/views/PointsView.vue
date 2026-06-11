@@ -27,8 +27,8 @@
             <b>{{ reward.points_cost }} 分</b>
             <span>库存 {{ reward.stock }}</span>
           </div>
-          <div class="reward-balance" :class="{ insufficient: !canRedeem(reward) }">
-            兑换后余额: {{ getRemainingPoints(reward) }} 分
+          <div class="reward-balance" :class="getRewardStatusClass(reward)">
+            {{ getRewardBalanceText(reward) }}
           </div>
           <button 
             class="secondary-button" 
@@ -36,7 +36,7 @@
             :class="{ disabled: !canRedeem(reward) }"
             @click="redeem(reward)"
           >
-            {{ canRedeem(reward) ? '兑换' : '积分不足' }}
+            {{ getRedeemButtonText(reward) }}
           </button>
         </article>
       </div>
@@ -93,9 +93,53 @@ function canRedeem(reward) {
   return currentMember.value.points >= reward.points_cost && reward.stock > 0
 }
 
+function hasEnoughPoints(reward) {
+  if (!currentMember.value) return false
+  return currentMember.value.points >= reward.points_cost
+}
+
+function hasStock(reward) {
+  return reward.stock > 0
+}
+
+function getPointsNeeded(reward) {
+  if (!currentMember.value) return 0
+  return Math.max(0, reward.points_cost - currentMember.value.points)
+}
+
 function getRemainingPoints(reward) {
   if (!currentMember.value) return 0
-  return Math.max(0, currentMember.value.points - reward.points_cost)
+  return currentMember.value.points - reward.points_cost
+}
+
+function getRewardBalanceText(reward) {
+  if (!hasStock(reward)) {
+    return '已售罄'
+  }
+  if (!hasEnoughPoints(reward)) {
+    return `还差 ${getPointsNeeded(reward)} 积分`
+  }
+  return `兑换后余额: ${getRemainingPoints(reward)} 分`
+}
+
+function getRewardStatusClass(reward) {
+  if (!hasStock(reward)) {
+    return 'sold-out'
+  }
+  if (!hasEnoughPoints(reward)) {
+    return 'insufficient'
+  }
+  return ''
+}
+
+function getRedeemButtonText(reward) {
+  if (!hasStock(reward)) {
+    return '已售完'
+  }
+  if (!hasEnoughPoints(reward)) {
+    return '积分不足'
+  }
+  return '兑换'
 }
 
 async function loadRecords() {

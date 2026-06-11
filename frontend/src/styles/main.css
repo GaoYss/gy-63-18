@@ -461,6 +461,11 @@ select {
   background: #fff1f0;
 }
 
+.reward-balance.sold-out {
+  color: #667085;
+  background: #f2f4f7;
+}
+
 .negative {
   color: #b42318;
 }
