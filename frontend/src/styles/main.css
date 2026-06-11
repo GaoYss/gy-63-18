@@ -350,6 +350,10 @@ select {
   min-height: 42px;
   padding: 0 14px;
   font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .primary-button {
@@ -454,6 +458,9 @@ select {
   background: #e8f3e4;
   border-radius: 6px;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .reward-balance.insufficient {

@@ -130,9 +130,6 @@ function getRewardBalanceText(reward) {
 function getRewardStatusClass(reward) {
   const soldOut = !hasStock(reward)
   const noPoints = !hasEnoughPoints(reward)
-  if (soldOut && noPoints) {
-    return 'insufficient'
-  }
   if (soldOut) {
     return 'sold-out'
   }
@@ -146,7 +143,7 @@ function getRedeemButtonText(reward) {
   const soldOut = !hasStock(reward)
   const noPoints = !hasEnoughPoints(reward)
   if (soldOut && noPoints) {
-    return '已售完，积分不足'
+    return '售完·积分不足'
   }
   if (soldOut) {
     return '已售完'
