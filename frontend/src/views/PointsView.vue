@@ -27,7 +27,17 @@
             <b>{{ reward.points_cost }} 分</b>
             <span>库存 {{ reward.stock }}</span>
           </div>
-          <button class="secondary-button" @click="redeem(reward.id)">兑换</button>
+          <div class="reward-balance" :class="{ insufficient: !canRedeem(reward) }">
+            兑换后余额: {{ getRemainingPoints(reward) }} 分
+          </div>
+          <button 
+            class="secondary-button" 
+            :disabled="!canRedeem(reward)"
+            :class="{ disabled: !canRedeem(reward) }"
+            @click="redeem(reward)"
+          >
+            {{ canRedeem(reward) ? '兑换' : '积分不足' }}
+          </button>
         </article>
       </div>
     </section>
@@ -78,6 +88,16 @@ const adjustForm = reactive({ change: 100, note: '购买水果获得积分' })
 const currentMember = computed(() => members.value.find((member) => member.id === selectedMemberId.value))
 const totalStock = computed(() => rewards.value.reduce((sum, reward) => sum + reward.stock, 0))
 
+function canRedeem(reward) {
+  if (!currentMember.value) return false
+  return currentMember.value.points >= reward.points_cost && reward.stock > 0
+}
+
+function getRemainingPoints(reward) {
+  if (!currentMember.value) return 0
+  return Math.max(0, currentMember.value.points - reward.points_cost)
+}
+
 async function loadRecords() {
   const recordList = await pointApi.records(selectedMemberId.value).catch(() => fallbackRecords)
   records.value = keepList(recordList, records.value)
@@ -94,10 +114,10 @@ async function loadData() {
   await loadRecords()
 }
 
-async function redeem(rewardId) {
+async function redeem(reward) {
   try {
-    await pointApi.redeem({ member_id: selectedMemberId.value, reward_id: rewardId })
-    message.value = '兑换成功'
+    const result = await pointApi.redeem({ member_id: selectedMemberId.value, reward_id: reward.id })
+    message.value = `兑换成功！兑换 ${reward.title}，剩余积分: ${result.remaining_points} 分`
     messageType.value = 'success'
     await loadData()
   } catch (error) {

@@ -362,6 +362,13 @@ select {
   color: #236229;
 }
 
+.secondary-button:disabled,
+.secondary-button.disabled {
+  background: #f0f0f0;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
 .message-banner {
   margin-bottom: 12px;
   padding: 10px 12px;
@@ -437,6 +444,21 @@ select {
   justify-content: space-between;
   gap: 12px;
   align-items: center;
+}
+
+.reward-balance {
+  font-size: 13px;
+  color: #236229;
+  font-weight: 600;
+  padding: 6px 10px;
+  background: #e8f3e4;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.reward-balance.insufficient {
+  color: #b42318;
+  background: #fff1f0;
 }
 
 .negative {
