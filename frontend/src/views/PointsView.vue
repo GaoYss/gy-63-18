@@ -113,30 +113,45 @@ function getRemainingPoints(reward) {
 }
 
 function getRewardBalanceText(reward) {
-  if (!hasStock(reward)) {
-    return '已售罄'
+  const soldOut = !hasStock(reward)
+  const noPoints = !hasEnoughPoints(reward)
+  if (soldOut && noPoints) {
+    return `已售完，还差 ${getPointsNeeded(reward)} 积分`
   }
-  if (!hasEnoughPoints(reward)) {
+  if (soldOut) {
+    return '已售完'
+  }
+  if (noPoints) {
     return `还差 ${getPointsNeeded(reward)} 积分`
   }
   return `兑换后余额: ${getRemainingPoints(reward)} 分`
 }
 
 function getRewardStatusClass(reward) {
-  if (!hasStock(reward)) {
+  const soldOut = !hasStock(reward)
+  const noPoints = !hasEnoughPoints(reward)
+  if (soldOut && noPoints) {
+    return 'insufficient'
+  }
+  if (soldOut) {
     return 'sold-out'
   }
-  if (!hasEnoughPoints(reward)) {
+  if (noPoints) {
     return 'insufficient'
   }
   return ''
 }
 
 function getRedeemButtonText(reward) {
-  if (!hasStock(reward)) {
+  const soldOut = !hasStock(reward)
+  const noPoints = !hasEnoughPoints(reward)
+  if (soldOut && noPoints) {
+    return '已售完，积分不足'
+  }
+  if (soldOut) {
     return '已售完'
   }
-  if (!hasEnoughPoints(reward)) {
+  if (noPoints) {
     return '积分不足'
   }
   return '兑换'
